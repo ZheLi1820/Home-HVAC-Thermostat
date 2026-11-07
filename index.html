@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive HVAC thermostat simulation with independent system and fan controls.">
+  <title>HVAC Simulation · Activity 04</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Local SVG symbols keep every illustration self-contained. -->
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="thermometer" viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v9"/></symbol>
+      <symbol id="information" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v6M12 7v1"/></symbol>
+      <symbol id="snowflake" viewBox="0 0 48 48"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20M18 8l6 6 6-6M18 40l6-6 6 6M7 21l8-2-2-8M35 37l-2-8 8-2M7 27l8 2-2 8M35 11l-2 8 8 2"/></symbol>
+      <symbol id="flame" viewBox="0 0 48 48"><path d="M26 4c3 12-6 13-3 22 4-2 6-6 6-10 7 7 11 13 9 20-2 6-7 9-14 9S10 41 10 33c0-9 9-15 8-22 4 2 6 6 6 9 4-6 4-11 2-16Z"/></symbol>
+      <symbol id="power" viewBox="0 0 48 48"><path d="M24 5v19M13 11a18 18 0 1 0 22 0"/></symbol>
+      <symbol id="fan-blades" viewBox="0 0 48 48"><path d="M23 23C15 10 7 9 6 16c-1 7 10 11 17 9ZM26 23C40 22 45 15 39 11c-6-4-14 4-15 11ZM24 27c-7 12-5 20 2 18 7-2 6-13 0-19Z"/><circle cx="24" cy="24" r="4"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="thermostat" aria-labelledby="page-title">
+    <h1 id="page-title">HVAC Simulation</h1>
+
+    <div class="temperatures">
+      <section class="temperature-section" aria-labelledby="room-heading">
+        <h2 id="room-heading"><svg class="small-icon" aria-hidden="true"><use href="#thermometer"/></svg>Room Temperature</h2>
+        <div class="temperature-controls">
+          <output id="room-temperature" aria-label="Room temperature" aria-live="polite">30°C</output>
+          <div class="stepper">
+            <button type="button" data-temperature="room" data-step="-1" aria-label="Decrease room temperature">−</button>
+            <button type="button" data-temperature="room" data-step="1" aria-label="Increase room temperature">+</button>
+          </div>
+        </div>
+        <p class="sensor-note"><svg class="small-icon" aria-hidden="true"><use href="#information"/></svg><span>The room temperature is measured by a sensor.<br>These buttons simulate changes for testing.</span></p>
+      </section>
+
+      <section class="temperature-section" aria-labelledby="target-heading">
+        <h2 id="target-heading"><svg class="small-icon" aria-hidden="true"><use href="#thermometer"/></svg>Target Temperature</h2>
+        <div class="temperature-controls">
+          <output id="target-temperature" aria-label="Target temperature" aria-live="polite">22°C</output>
+          <div class="stepper">
+            <button type="button" data-temperature="target" data-step="-1" aria-label="Decrease target temperature">−</button>
+            <button type="button" data-temperature="target" data-step="1" aria-label="Increase target temperature">+</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mode-controls">
+      <section class="mode-section" aria-labelledby="system-heading">
+        <h2 id="system-heading"><svg class="small-icon system-icon" aria-hidden="true"><use href="#snowflake"/></svg>System</h2>
+        <div class="options" role="group" aria-labelledby="system-heading">
+          <button type="button" data-system="cool" aria-pressed="true">Cool</button>
+          <button type="button" data-system="off" aria-pressed="false">Off</button>
+          <button type="button" data-system="heat" aria-pressed="false">Heat</button>
+        </div>
+      </section>
+      <section class="mode-section" aria-labelledby="fan-heading">
+        <h2 id="fan-heading"><svg class="small-icon fan-label-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><use href="#fan-blades"/></svg>Fan</h2>
+        <div class="options" role="group" aria-labelledby="fan-heading">
+          <button type="button" data-fan="low" aria-pressed="false">Low</button>
+          <button type="button" data-fan="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-fan="high" aria-pressed="false">High</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="feedback" role="status" aria-live="polite" aria-atomic="true">
+      <section id="thermal-card" class="feedback-card" data-state="cooling" aria-label="Actual heating or cooling state">
+        <svg class="state-icon" viewBox="0 0 48 48" aria-hidden="true"><use id="thermal-icon" href="#snowflake"/></svg>
+        <p id="thermal-status">Cooling</p>
+      </section>
+      <section id="fan-card" class="feedback-card" data-speed="low" aria-label="Actual fan state">
+        <svg class="fan-illustration" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="fan-ring" cx="24" cy="24" r="22"/>
+          <g class="fan-rotor"><use href="#fan-blades"/></g>
+        </svg>
+        <p id="fan-status">Running · Low</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
