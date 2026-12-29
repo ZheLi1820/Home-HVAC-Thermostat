@@ -1,35 +1,49 @@
-# HVAC Simulation
+# Home HVAC Thermostat — Heating and Cooling Simulation
 
-A simple interactive thermostat simulation built with HTML, CSS, and vanilla JavaScript. Change the System, Fan, and temperatures to see how the equipment responds.
+**TC5003 · Activity 04 · Individual class exercise**  
+Teachers College, Columbia University
 
-## Run the project
+**[Try the thermostat in your browser](https://zheli1820.github.io/Home-HVAC-Thermostat/)**
 
-Download the project and open `index.html` in a browser. Keep the files in the same folder. No installation, build step, or external libraries are needed.
+**Why is the fan still spinning when the system is off?** In this simulation, turning off the heating and cooling leaves the fan under your control.
 
-## Project files
+## Try it
 
-- `index.html` — temperature buttons, System and Fan controls, SVG icons, and feedback cards.
-- `style.css` — layout, selected button styles, icon colors, and fan animation.
-- `script.js` — input values, equipment logic, click events, and interface updates.
-- `README.md` — project overview and instructions.
+Start with **Cool** and **Auto** selected. The room reads **30°C**, the target is **22°C**, and the fan is spinning slowly.
 
-## Controls and rules
+1. Press **+** twice under **Room Temperature**. At **32°C**, the fan speeds up while the blue snowflake stays on.
+2. Set **System** to **Off**. The snowflake changes to a gray power icon and the fan stops.
+3. Set **Fan** to **High**. The blades start spinning again while the other card still reads **Idle**.
 
-The initial settings are System **Cool**, Fan **Auto**, Room Temperature **30°C**, and Target Temperature **22°C**.
+## My contribution and AI assistance
 
-- **Room Temperature:** The + and − buttons simulate sensor readings for testing. They do not control a real room. Each click changes the reading by 1°C, from 0–40°C. The reading does not change automatically.
-- **Target Temperature:** The desired temperature, adjustable by 1°C from 16–30°C. Temperature buttons disable at their limits.
-- **System:** Cool runs when the room is warmer than the target. Heat runs when the room is colder. Otherwise, heating and cooling are Idle, including when System is Off.
-- **Fan Low or High:** The fan runs at the selected speed, even when heating/cooling is Idle or System is Off.
-- **Fan Auto:** When heating or cooling is active, a temperature difference of 10°C or more gives High speed; a smaller positive difference gives Low speed. Auto stops when the target is reached or passed in the selected mode, or when System is Off.
+I defined how the thermostat responds to changes in temperature and mode. I made the manual fan settings independent of heating and cooling. For **Auto**, I set a 10°C gap between room and target temperatures as the point where the fan switches to high speed.
 
-The **10°C threshold is a simplified rule for this model**, not necessarily how a real HVAC system works.
+I placed the controls above two status cards so you can compare what you selected with what’s running. For example, **Auto** stays selected while the fan icon spins faster and its label changes from **Running · Low** to **Running · High**.
 
-## Live feedback
+I used AI primarily to help implement these rules and the interface in HTML, CSS, and JavaScript.
 
-Every control change immediately recalculates the equipment state and updates both cards:
+## How the simulation works
 
-- The left card shows **Cooling** with a blue snowflake, **Heating** with a warm-colored flame, or **Idle** with a gray power icon.
-- The right card shows **Stopped**, **Running · Low**, or **Running · High**. The fan is light gray and still when stopped, rotates slowly at Low, and rotates faster at High.
+| Setting | Behavior |
+| --- | --- |
+| Cool | Cooling runs while the room is warmer than the target. |
+| Heat | Heating runs while the room is colder than the target. |
+| Off | Heating and cooling stay idle. |
+| Fan · Auto | The fan stops when the system is idle. During heating or cooling, it runs on Low for a gap under 10°C and High for a gap of 10°C or more. |
+| Fan · Low or High | The fan keeps the selected speed regardless of the system mode. |
 
-For example, Cool + Auto with a room reading of 30°C and target of 22°C shows Cooling and Running · Low. At 32°C, the fan switches to High. At 22°C, the cards show Idle and Stopped.
+Use **+** and **−** to change either temperature in 1°C steps. The room reading (0–40°C) simulates a sensor and stays fixed until you change it. The target ranges from 16°C to 30°C. Each button becomes inactive at its limit.
+
+The 10°C threshold is a simplified rule for this exercise. The prototype does not connect to physical equipment.
+
+<details>
+<summary>Implementation and local setup</summary>
+
+Download or clone the repository and open [index.html](index.html) in a browser. No installation or build step is required.
+
+- [index.html](index.html) contains the controls, SVG icons, and status cards.
+- [script.js](script.js) recalculates both equipment states on every input and updates the labels, icons, and selected buttons.
+- [style.css](style.css) sets the icon colors and controls the fan animation. One rotation takes 2.4 seconds on Low and 0.65 seconds on High.
+
+</details>
